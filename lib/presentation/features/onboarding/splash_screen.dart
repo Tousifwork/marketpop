@@ -30,8 +30,9 @@ class _SplashScreenState extends State<SplashScreen> {
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color.fromARGB(255, 255, 255, 255), // Top color
-              Color.fromARGB(255, 201, 198, 112), // Bottom color
+              Color(0xFFF5E5A9),
+              Color(0xFFFBEA),// Bottom color
+              Colors.white,
             ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

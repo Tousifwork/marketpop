@@ -31,7 +31,7 @@ class SignupScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Back button
-                SizedBox(height: MediaQuery.of(context).padding.top + 20),
+                SizedBox(height: MediaQuery.of(context).padding.top + 0),
                 IconButton(
                   icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () {
@@ -55,11 +55,11 @@ class SignupScreen extends StatelessWidget {
                     width: 100,
                   ),
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
                 // "Create Account" text
                 const Text(
                   'Create Account',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 20),
                 // Name Field
@@ -102,23 +102,28 @@ class SignupScreen extends StatelessWidget {
                 // Sign Up Button with the gradient color
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // Handle signup logic
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3F3F3F),
-                      padding: const EdgeInsets.symmetric(vertical: 15),
+                  child: Container(
+                    width: 335,
+                    height: 48,
+                    decoration: ShapeDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment(0.00, 0.50),
+                        end: Alignment(1.00, 0.50),
+                        colors: [Color(0xFFFFA167), Color(0xFFFFDF6F)],
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Sign Up',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                    child: const Center(
+                      child: Text(
+                        'Sign Up',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFF1A1A1A),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
@@ -132,42 +137,28 @@ class SignupScreen extends StatelessWidget {
                     style: TextStyle(color: Colors.grey[700]),
                   ),
                 ),
-                const SizedBox(height: 15),
-                // Google Button
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      // Handle Google sign-in
-                    },
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 15),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      side: const BorderSide(color: Color(0xFF3F3F3F)),
-                    ),
+                const SizedBox(height: 0),
+
+                GestureDetector(
+                  onTap: () {
+                    // Handle Google sign-in
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(
                           'assets/images/login/google_Icon.png',
-                          height: 20,
+                          height: 24,
                         ),
-                        const SizedBox(width: 10),
-                        const Text(
-                          'Google',
-                          style: TextStyle(
-                            color: Color(0xFF3F3F3F),
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                        const SizedBox(width: 5),
                       ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 0),
                 // "Have an account? Log In" text
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -181,7 +172,7 @@ class SignupScreen extends StatelessWidget {
                       child: const Text(
                         'Log In',
                         style: TextStyle(
-                          color: Color(0xFF3F3F3F),
+                          color: Color(0xFFFFA167),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -211,11 +202,17 @@ class SignupScreen extends StatelessWidget {
         obscureText: isPassword,
         decoration: InputDecoration(
           hintText: hintText,
-          prefixIcon: Icon(prefixIcon, color: const Color(0xFF3F3F3F)),
+          hintStyle: const TextStyle(
+            color: Color(0xFF1A1A1A), // Text color
+            fontSize: 15,
+            fontFamily: 'Roboto', // Use Roboto font
+            fontWeight: FontWeight.w400, // Font weight
+          ),
+          prefixIcon: Icon(prefixIcon, color: const Color(0xFFFFA167)),
           suffixIcon: isPassword
               ? const Icon(
                   Icons.remove_red_eye_outlined,
-                  color: Color(0xFF3F3F3F),
+                  color: Color(0xFFFFA167),
                 )
               : null,
           border: InputBorder.none,
